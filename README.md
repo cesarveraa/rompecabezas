@@ -65,13 +65,16 @@ js/
 datos/             base de patrones comprimida (526 KB)
 herramientas/      generador de la base
 pruebas/           pruebas automáticas
+version-android/   la aplicación original de 2024
 ```
 
 Las pruebas comparan las soluciones de 3 × 3 con las distancias exactas y las de 4 × 4 con tableros publicados cuya solución óptima se conoce.
 
 ## Historia
 
-Empezó como proyecto de la universidad: una aplicación de Android en Java, con juego contra la IA y modo para dos. El solucionador tuvo una versión en Python, detrás de una API, y otra en C++ dentro de la aplicación. En esta versión se agregó el juego web, que funciona sin servidor, la solución explicada fila por fila y las pruebas.
+Empezó en 2024 como proyecto de la universidad: una aplicación de Android en Java, con el solucionador en Python dentro del teléfono. Después lo probé también detrás de una API y en C++. En esta versión se agregó el juego web, que funciona sin servidor, el modo completo contra la IA, la solución explicada fila por fila y las pruebas.
+
+La aplicación original se conserva en [`version-android/`](version-android/).
 
 ## Límites
 
