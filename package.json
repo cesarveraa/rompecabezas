@@ -1,0 +1,12 @@
+{
+  "name": "rompecabezas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Rompecabezas deslizante con solucionador óptimo",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test",
+    "patrones": "node herramientas/generar-patrones.js"
+  }
+}

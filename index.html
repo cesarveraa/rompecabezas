@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rompecabezas deslizante: juega o compite contra la IA</title>
+  <meta name="description" content="El clásico rompecabezas de fichas deslizantes. Juega solo, contra la IA o de a dos, y descubre cuál era la solución más corta.">
+  <meta name="theme-color" content="#ffce3a">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="preload" href="fuentes/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header>
+    <h1>Rompecabezas</h1>
+    <div class="opciones" role="radiogroup" aria-label="Modo de juego">
+      <label><input type="radio" name="modo" value="solo" checked><span>Un jugador</span></label>
+      <label><input type="radio" name="modo" value="ia"><span>Contra la IA</span></label>
+      <label><input type="radio" name="modo" value="dos"><span>Dos jugadores</span></label>
+    </div>
+  </header>
+
+  <main>
+    <div id="mesa">
+      <section class="jugador" aria-labelledby="nombre-a">
+        <p class="marcador"><strong id="nombre-a">Tú</strong><span id="datos-a"></span></p>
+        <div class="bandeja"><div class="tablero" id="tablero-a" role="group"></div></div>
+      </section>
+      <section class="jugador" id="rival" aria-labelledby="nombre-b" hidden>
+        <p class="marcador"><strong id="nombre-b">IA</strong><span id="datos-b"></span></p>
+        <div class="bandeja"><div class="tablero" id="tablero-b" role="group"></div></div>
+      </section>
+    </div>
+
+    <aside>
+      <button type="button" id="nuevo" class="grande">Mezclar y empezar</button>
+      <p id="mensaje" role="status"></p>
+
+      <div id="ayudas">
+        <button type="button" id="pista">Pista</button>
+        <button type="button" id="resolver">Resolver</button>
+        <button type="button" id="reiniciar">Volver al inicio</button>
+      </div>
+
+      <div id="solucion" hidden>
+        <p id="etapa"></p>
+        <div class="fila">
+          <button type="button" id="pausar">Pausar</button>
+          <button type="button" id="un-paso">Un paso</button>
+          <button type="button" id="dejar">Seguir yo</button>
+        </div>
+      </div>
+
+      <form id="ajustes">
+        <label>Tamaño
+          <select id="tamano"><option value="3">3 × 3</option><option value="4" selected>4 × 4</option><option value="5">5 × 5</option></select>
+        </label>
+        <label>Mezcla
+          <select id="mezcla"><option value="facil">Fácil</option><option value="media">Media</option><option value="total" selected>Completa</option></select>
+        </label>
+        <label>Fichas
+          <select id="tema"><option value="numeros">Números</option><option value="letras">Letras</option><option value="paisaje">Paisaje</option><option value="propia">Tu imagen…</option></select>
+        </label>
+        <label id="campo-metodo">Resolver con
+          <select id="metodo"><option value="optimo">La solución más corta</option><option value="estrategia">Como lo haría una persona</option></select>
+        </label>
+        <label id="campo-nivel" hidden>Rival
+          <select id="nivel"><option value="1">Tranquilo</option><option value="2" selected>Rápido</option><option value="3">Imposible</option></select>
+        </label>
+        <input type="file" id="archivo" accept="image/*" hidden>
+      </form>
+
+      <section id="marcas">
+        <h2>Mejores tiempos</h2>
+        <ol id="lista-marcas"></ol>
+        <p id="sin-marcas">Aún no hay tiempos con esta configuración.</p>
+      </section>
+    </aside>
+  </main>
+  <noscript>Este juego necesita JavaScript.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
