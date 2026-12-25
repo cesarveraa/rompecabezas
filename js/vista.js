@@ -24,7 +24,9 @@ export class Vista {
       const b = document.createElement('button');
       const [fila, columna] = [Math.floor((v - 1) / n), (v - 1) % n];
       b.type = 'button';
-      b.className = `ficha ${(fila + columna) % 2 ? 'clara' : 'roja'}`;
+      b.className = 'ficha';
+      // Misma luz en todas para que el número blanco se lea igual; solo cambia el tono.
+      b.style.setProperty('--color', `oklch(0.61 0.19 ${28 + ((v - 1) / (n * n - 2)) * 325})`);
       b.style.backgroundPosition = `${(columna * 100) / (n - 1)}% ${(fila * 100) / (n - 1)}%`;
       const texto = document.createElement('span');
       texto.textContent = etiqueta === 'letras' ? LETRAS[v - 1] : v;
