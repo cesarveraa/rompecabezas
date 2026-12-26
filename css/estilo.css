@@ -1,33 +1,31 @@
-@font-face {
-  font-family: Rubik;
-  src: url('../fuentes/rubik-latin-wght-normal.woff2') format('woff2');
-  font-weight: 300 900;
-  font-display: swap;
-}
+@font-face { font-family: 'Lilita One'; src: url('../fuentes/lilita-one-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: Nunito; src: url('../fuentes/nunito-latin-wght-normal.woff2') format('woff2'); font-weight: 200 1000; font-display: swap; }
 
 :root {
   --violeta: #7a35ee;
   --hondo: #150a4a;
   --claro: #fff;
+  /* Todo es de plástico: brillo arriba, borde oscuro abajo. */
+  --brillo: inset 0 3px 0 rgb(255 255 255 / .45), inset 0 -6px 0 rgb(0 0 0 / .24);
 }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { background: #1746c4; }
 /* El degradado de la versión Android: violeta arriba, azul abajo. */
-body { margin: 0; min-height: 100vh; background: linear-gradient(160deg, #2b0a78 5%, #3a22b8 45%, #0b62d6) fixed; color: var(--claro); font: 500 1rem/1.5 Rubik, 'Segoe UI', sans-serif; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 38% 48%, rgb(160 110 255 / .75), transparent 46%) fixed, linear-gradient(160deg, #4a0fc0 5%, #3a22c8 45%, #0a5ce0) fixed; color: var(--claro); font: 700 1.05rem/1.45 Nunito, 'Segoe UI', sans-serif; }
 h1, h2, p, ol { margin: 0; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1.5rem clamp(1rem, 4vw, 3.5rem) 1rem; }
-h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 500; letter-spacing: -.02em; line-height: 1; }
-h2 { font-size: 1.1rem; font-weight: 600; }
+h1 { font: 400 clamp(2.4rem, 5.5vw, 3.7rem)/1 'Lilita One', sans-serif; text-shadow: 0 2px 0 #cdbcff, 0 4px 0 #9a7cf0, 0 6px 0 #5a33c4, 0 10px 16px rgb(12 5 60 / .55); }
+h2 { font: 400 1.4rem/1.2 'Lilita One', sans-serif; }
 
-.opciones { display: flex; background: rgb(12 5 60 / .45); border-radius: 99px; padding: 5px; }
+.opciones { display: flex; background: rgb(12 5 60 / .55); border-radius: 18px; padding: 6px; box-shadow: inset 0 4px 8px rgb(0 0 0 / .4), 0 1px 0 rgb(255 255 255 / .3); }
 .opciones label { position: relative; flex: 1; }
 .opciones input { position: absolute; inset: 0; opacity: 0; }
-.opciones span { display: grid; place-items: center; text-align: center; min-height: 2.75rem; padding: .2rem 1.3rem; border-radius: 99px; color: #fff; cursor: pointer; line-height: 1.2; white-space: nowrap; }
-.opciones input:checked + span { background: var(--violeta); }
+.opciones span { display: grid; place-items: center; text-align: center; min-height: 2.75rem; padding: .2rem 1.3rem; border-radius: 13px; color: #fff; cursor: pointer; line-height: 1.2; white-space: nowrap; }
+.opciones input:checked + span { background: linear-gradient(#9c63ff, #7126ea); box-shadow: var(--brillo); }
 .opciones input:focus-visible + span { outline: 3px solid #fff; outline-offset: -3px; }
 
 main { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: clamp(1.5rem, 4vw, 4rem); padding: 0 clamp(1rem, 4vw, 3.5rem) 3rem; max-width: 88rem; margin: 0 auto; align-items: start; }
@@ -35,45 +33,47 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: clamp(1.
 #mesa.doble { grid-template-columns: 1fr 1fr; }
 .jugador { width: 100%; max-width: min(40rem, 78vh); }
 .marcador { display: flex; justify-content: space-between; padding: 0 .4rem .4rem; font-size: 1.15rem; font-variant-numeric: tabular-nums; white-space: pre; }
-.marcador strong { font-weight: 800; }
+.marcador strong { font: 400 1.35rem/1.3 'Lilita One', sans-serif; }
 
 /* Cada ficha tiene su color, del rojo al rosa: con el tablero resuelto se ve el arcoíris en orden. */
-.bandeja { background: rgb(12 5 60 / .5); border-radius: 26px; padding: clamp(8px, 2%, 14px); container-type: inline-size; }
+.bandeja { background: #1a0a5e; border-radius: 30px; box-shadow: inset 0 10px 22px rgb(0 0 0 / .65), inset 0 0 0 3px rgb(0 0 0 / .3), 0 3px 0 rgb(255 255 255 / .35), 0 26px 50px rgb(12 5 60 / .5); padding: clamp(8px, 2%, 14px); container-type: inline-size; }
 .tablero { position: relative; aspect-ratio: 1; }
 .ficha {
   --lado: calc(100% / var(--n));
   position: absolute; left: 0; top: 0; width: var(--lado); height: var(--lado); padding: 0; border: 4px solid transparent; background-clip: padding-box;
-  border-radius: 22px; background-color: var(--color); color: #fff; cursor: pointer;
-  font: 600 calc(38cqw / var(--n)) / 1 Rubik, sans-serif; letter-spacing: -.03em; text-shadow: 0 2px 5px rgb(0 0 0 / .35); touch-action: manipulation; user-select: none;
+  border-radius: 24px; background: linear-gradient(160deg, rgb(255 255 255 / .38), transparent 42%, rgb(0 0 0 / .14)) padding-box, var(--color) padding-box; color: #fff; cursor: pointer;
+  box-shadow: inset 0 4px 1px rgb(255 255 255 / .55), inset 3px 0 1px rgb(255 255 255 / .14), inset 0 -9px 0 rgb(0 0 0 / .26);
+  font: 400 calc(47cqw / var(--n)) / 1 'Lilita One', sans-serif; text-shadow: 0 -2px 0 rgb(0 0 0 / .3), 0 3px 0 rgb(0 0 0 / .28); touch-action: manipulation; user-select: none;
   transition: translate .13s ease-out;
 }
-.ficha:active { filter: brightness(1.12); }
+.ficha:active { filter: brightness(1.12); box-shadow: inset 0 5px 8px rgb(0 0 0 / .35); }
 .ficha:focus-visible { outline: 4px solid #fff; outline-offset: -8px; z-index: 1; }
 .ficha.pista { z-index: 1; box-shadow: inset 0 0 0 6px #fff, 0 0 34px 6px var(--color); animation: latir .7s ease-in-out infinite alternate; }
 @keyframes latir { to { scale: .93; } }
-.con-imagen .ficha { background-image: var(--imagen); background-size: calc(var(--n) * 100%); border-width: 2px; border-radius: 12px; }
-.con-imagen .ficha span { position: absolute; left: 6px; top: 6px; translate: none; font-size: max(14px, calc(13cqw / var(--n))); background: var(--hondo); border-radius: 99px; padding: .25em .55em; letter-spacing: 0; text-shadow: none; }
-.con-imagen.completo .ficha { border-color: transparent; border-width: 0; border-radius: 0; }
+.con-imagen .ficha { background: var(--color) var(--imagen) var(--parte) / calc(var(--n) * 100%) padding-box; border-width: 2px; border-radius: 12px; box-shadow: inset 0 2px 0 rgb(255 255 255 / .5), inset 0 -4px 0 rgb(0 0 0 / .3); }
+.con-imagen .ficha span { position: absolute; left: 6px; top: 6px; translate: none; font-size: max(14px, calc(15cqw / var(--n))); background: var(--hondo); border-radius: 8px; padding: .25em .55em; letter-spacing: 0; text-shadow: none; }
+.con-imagen.completo .ficha { border-color: transparent; border-width: 0; border-radius: 0; box-shadow: none; }
 .con-imagen.completo .ficha span { display: none; }
 
 aside { display: grid; gap: 1.1rem; padding-top: 2rem; }
 button, select { font: inherit; color: inherit; }
-button:not(.ficha) { min-height: 2.9rem; padding: .3rem 1rem; border: 0; border-radius: 99px; background: rgb(255 255 255 / .16); font-weight: 500; cursor: pointer; }
+button:not(.ficha) { min-height: 2.9rem; padding: .3rem 1rem; border: 0; border-radius: 15px; background: rgb(255 255 255 / .2); box-shadow: inset 0 2px 0 rgb(255 255 255 / .3), inset 0 -5px 0 rgb(12 5 60 / .3); padding-bottom: .5rem; font-weight: 800; cursor: pointer; }
+button:not(.ficha):active:not(:disabled) { translate: 0 2px; box-shadow: inset 0 3px 6px rgb(12 5 60 / .4); }
 button:not(.ficha):hover:not(:disabled) { background: rgb(255 255 255 / .28); }
 button:disabled { opacity: .5; cursor: default; }
-button.grande { background: var(--violeta); font-size: 1.2rem; min-height: 3.7rem; box-shadow: 0 6px 22px rgb(12 5 60 / .4); }
-button.grande:hover:not(:disabled) { background: #8b4bf7; }
+#nuevo { background: linear-gradient(#ffd93b, #ffac0a); color: #3a1500; font: 400 1.55rem/1 'Lilita One', sans-serif; min-height: 4.3rem; border-radius: 22px; padding-bottom: .75rem; box-shadow: inset 0 4px 0 rgb(255 255 255 / .6), inset 0 -8px 0 #d97800, 0 12px 26px rgb(12 5 60 / .45); }
+#nuevo:hover:not(:disabled) { background: linear-gradient(#ffe26a, #ffb82e); }
 #mensaje { min-height: 4.5em; font-size: 1.08rem; }
 #ayudas { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 #reiniciar { grid-column: 1 / -1; }
 .fila { display: flex; gap: .5rem; }
 .fila button { flex: 1; padding-inline: .3rem; }
-#solucion { background: rgb(12 5 60 / .45); border-radius: 22px; padding: 1rem; display: grid; gap: .7rem; }
+#solucion { background: rgb(12 5 60 / .5); border-radius: 22px; padding: 1rem; display: grid; gap: .7rem; }
 #etapa { font-variant-numeric: tabular-nums; }
 #ajustes { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem .6rem; }
-#ajustes label { display: grid; gap: .2rem; font-weight: 500; }
+#ajustes label { display: grid; gap: .2rem; }
 #campo-metodo, #campo-nivel { grid-column: 1 / -1; }
-select { width: 100%; min-height: 2.9rem; border: 0; border-radius: 99px; background: #fff; color: var(--hondo); padding: 0 1rem; font-weight: 500; }
+select { width: 100%; min-height: 2.9rem; border: 0; border-radius: 15px; background: #fff; color: var(--hondo); padding: 0 .9rem; box-shadow: inset 0 -5px 0 #cfc8ea; }
 #lista-marcas { padding-left: 1.4rem; margin-top: .3rem; }
 
 @media (max-width: 64rem) {

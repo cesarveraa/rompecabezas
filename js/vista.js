@@ -26,8 +26,8 @@ export class Vista {
       b.type = 'button';
       b.className = 'ficha';
       // Misma luz en todas para que el número blanco se lea igual; solo cambia el tono.
-      b.style.setProperty('--color', `oklch(0.61 0.19 ${28 + ((v - 1) / (n * n - 2)) * 325})`);
-      b.style.backgroundPosition = `${(columna * 100) / (n - 1)}% ${(fila * 100) / (n - 1)}%`;
+      b.style.setProperty('--color', `oklch(0.6 0.23 ${28 + ((v - 1) / (n * n - 2)) * 325})`);
+      b.style.setProperty('--parte', `${(columna * 100) / (n - 1)}% ${(fila * 100) / (n - 1)}%`);
       const texto = document.createElement('span');
       texto.textContent = etiqueta === 'letras' ? LETRAS[v - 1] : v;
       b.append(texto);

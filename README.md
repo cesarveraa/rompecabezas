@@ -86,4 +86,4 @@ La aplicación original se conserva en [`version-android/`](version-android/).
 
 Cesar Vera: [LinkedIn](https://www.linkedin.com/in/cesar-mateo-vera) o [cesar.vera.andrade@gmail.com](mailto:cesar.vera.andrade@gmail.com).
 
-La tipografía es [Rubik](https://github.com/googlefonts/rubik), con licencia SIL Open Font License.
+Las tipografías son [Lilita One](https://fonts.google.com/specimen/Lilita+One) y [Nunito](https://fonts.google.com/specimen/Nunito), con licencia SIL Open Font License.
