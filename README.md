@@ -2,11 +2,21 @@
 
 El clásico juego de ordenar las fichas moviéndolas hacia el espacio vacío. Se puede jugar solo, contra la IA o de a dos, y al terminar te dice **cuántos movimientos tenía la solución más corta**.
 
+Empezó como una app de Android y también tiene versión web.
+
+## App de Android
+
+![Menú, solitario y dos jugadores en la app](docs/version-android.png)
+
+Hecha en Java, con el solucionador en Python dentro del teléfono. El código y cómo compilarla están en [`version-android/`](version-android/).
+
+## Versión web
+
 **[Jugar en línea](https://cesarveraa.github.io/rompecabezas/)**
 
-![Partida de 4 × 4](docs/partida.png)
+![Partida de 4 × 4 en la versión web](docs/partida.png)
 
-## Qué se puede hacer
+### Qué se puede hacer
 
 - **Un jugador.** Tableros de 3 × 3, 4 × 4 y 5 × 5, con tres niveles de mezcla. Hay pistas y se guardan los cinco mejores tiempos.
 - **Contra la IA.** Los dos parten del mismo tablero. El rival tranquilo y el rápido resuelven como una persona; el imposible usa siempre la solución más corta.
@@ -14,7 +24,7 @@ El clásico juego de ordenar las fichas moviéndolas hacia el espacio vacío. Se
 - **Ver la solución.** Paso a paso, con pausa, y se puede seguir jugando desde cualquier punto.
 - **Cambiar las fichas.** Números, letras, un paisaje o una imagen tuya. La imagen no sale de tu navegador.
 
-| Contra la IA | Paisaje de 5 × 5 | En el celular |
+| Contra la IA | Paisaje de 5 × 5 | La web en el celular |
 | :---: | :---: | :---: |
 | ![Contra la IA](docs/contra-la-ia.png) | ![Paisaje](docs/paisaje.png) | <img src="docs/celular.png" alt="En el celular" width="200"> |
 
